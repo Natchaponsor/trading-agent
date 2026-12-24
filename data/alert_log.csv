@@ -5,3 +5,4 @@ time_et,session,ticker,event,price,entry_low,entry_high,target,stop
 2026-11-13T15:58-05:00,close,NVDA,stop,162.9,176.15,181.6,196.07,165.67
 2026-11-18T17:19-05:00,close,GOOGL,buy_zone,282.34,274.09,282.57,307.88,257.78
 2026-11-19T17:26-05:00,close,AMZN,buy_zone,257.14,256.38,260.21,272.65,246.61
+2026-12-24T15:14-05:00,close,AMZN,target,274.31,256.38,260.21,272.65,246.61

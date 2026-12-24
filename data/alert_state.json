@@ -16,11 +16,12 @@
       "buy_zone"
     ],
     "watch:AMZN": [
-      "buy_zone"
+      "buy_zone",
+      "target"
     ]
   },
   "last_run": {
-    "close": "2026-12-23",
+    "close": "2026-12-24",
     "open": "2026-12-15"
   }
 }
