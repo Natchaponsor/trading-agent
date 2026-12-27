@@ -176,3 +176,21 @@ def test_watchlist_items(tmp_path, monkeypatch):
     ]}))
     items = price_alert.watchlist_items("2026-10-12", 10)
     assert [k for k, _ in items] == ["watch:AAA"]
+
+
+def test_holding_only_gets_stop_and_target(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(price_alert, "DATA", tmp_path)
+    own = {"ticker": "OWN", "holding": True, "target": 200, "stop": 80}  # stop far away, no buy zone, no end date
+    (tmp_path / "watchlist.json").write_text(json.dumps({"stocks": [
+        own,
+        {**own, "ticker": "FLIPPED", "stop": 250},
+        {"ticker": "NOSTOP", "holding": True, "target": 200},
+    ]}))
+    items = price_alert.watchlist_items("2027-12-31", 10)
+    assert [k for k, _ in items] == ["watch:OWN"]
+    assert price_alert.evaluate_pick(own, 140, set()) == []
+    assert price_alert.evaluate_pick(own, 80, set())[0][0] == "stop"
+    assert price_alert.evaluate_pick(own, 79, {"stop"}) == []
+    assert price_alert.evaluate_pick(own, 200, set())[0][0] == "target"
+    assert price_alert.summary_line(own, 140) == "OWN: 140.00 (holding, target 200, stop 80)"

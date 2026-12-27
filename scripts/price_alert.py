@@ -4,6 +4,7 @@ Checks this week's picks, plus any stocks in data/watchlist.json, against the li
   - the price is inside the buy zone            -> "BUY ZONE"
   - the price reached the sell target           -> "SELL: target hit"
   - the price fell to the stop loss             -> "SELL: stop hit"
+Watchlist stocks marked "holding": true (shares I already own) only get the target and stop alerts.
 Each event is sent once per pick. Near the close it also sends a short summary.
 
 Run:  python scripts/price_alert.py            (only acts inside the open/close windows)
@@ -32,9 +33,23 @@ def evaluate_pick(p: dict, price: float, already: set) -> list[tuple[str, str, b
         events.append(("stop", f"SELL {t}: hit stop loss. Price {price:.2f} <= stop {p['stop']}. If you hold it, consider selling to limit the loss.", True))
     elif price >= p["target"] and "target" not in already:
         events.append(("target", f"SELL {t}: hit target. Price {price:.2f} >= target {p['target']}. If you hold it, consider taking profit.", True))
-    elif p["entry_low"] <= price <= p["entry_high"] and "buy_zone" not in already:
+    elif not p.get("holding") and p["entry_low"] <= price <= p["entry_high"] and "buy_zone" not in already:
         events.append(("buy_zone", f"BUY ZONE {t}: price {price:.2f} is inside {p['entry_low']}-{p['entry_high']}. Target {p['target']}, stop {p['stop']}.", True))
     return events
+
+
+def check_holding(w: dict) -> list[str]:
+    """Shares I already own need only a stop below a target. The buying rules do not apply."""
+    try:
+        stop, target = float(w["stop"]), float(w["target"])
+    except (KeyError, TypeError, ValueError):
+        return ["a holding needs a number for both stop and target"]
+    return [] if 0 < stop < target else [f"levels out of order: need stop {stop} < target {target}"]
+
+
+def summary_line(p: dict, price: float) -> str:
+    zone = "holding" if p.get("holding") else f"buy {p['entry_low']}-{p['entry_high']}"
+    return f"{p['ticker']}: {price:.2f} ({zone}, target {p['target']}, stop {p['stop']})"
 
 
 def watchlist_items(today: str, max_stop_pct: float) -> list[tuple[str, dict]]:
@@ -43,7 +58,10 @@ def watchlist_items(today: str, max_stop_pct: float) -> list[tuple[str, dict]]:
     for w in load_json(DATA / "watchlist.json", {}).get("stocks", []):
         if w.get("until", "9999") < today:
             continue
-        errs = check_pick({"sector": "watch", "source": "technical", **w}, None, max_stop_pct)
+        if w.get("holding"):
+            errs = check_holding(w)
+        else:
+            errs = check_pick({"sector": "watch", "source": "technical", **w}, None, max_stop_pct)
         if errs:
             print(f"Watchlist {w.get('ticker')} skipped: {'; '.join(errs)}")
             continue
@@ -110,8 +128,8 @@ def main() -> int:
             send(f"Trading Agent: {p['ticker']} {name.replace('_', ' ')}", msg, urgent)
             print(msg)
             state["alerted"].setdefault(key, []).append(name)
-            new_log_rows.append([now.isoformat(timespec="minutes"), session, p["ticker"], name, round(price, 2), p["entry_low"], p["entry_high"], p["target"], p["stop"]])
-        summary.append(f"{p['ticker']}: {price:.2f} (buy {p['entry_low']}-{p['entry_high']}, target {p['target']}, stop {p['stop']})")
+            new_log_rows.append([now.isoformat(timespec="minutes"), session, p["ticker"], name, round(price, 2), p.get("entry_low", ""), p.get("entry_high", ""), p["target"], p["stop"]])
+        summary.append(summary_line(p, price))
 
     if session == "close" and cfg.get("send_close_summary") and summary:
         send("Trading Agent: closing check", "\n".join(summary))
