@@ -1,483 +1,475 @@
 {
-  "created": "2026-11-22T14:00-05:00",
+  "created": "2026-12-27T05:54-05:00",
   "strategy_version": 2,
   "sectors": {
-    "Health Care": {
-      "stocks_checked": 9,
+    "Telecommunications": {
+      "stocks_checked": 3,
       "top": [
         {
-          "ticker": "IDXX",
-          "price": 676.21,
+          "ticker": "CMCSA",
+          "price": 27.36,
           "parts": {
             "trend": 1.0,
             "rsi": 1.0,
-            "macd": 0.0,
+            "macd": 1.0,
             "fib_pullback": 0.5,
             "relative_strength": 1.0
           },
           "indicators": {
-            "rsi_14": 59.78,
-            "macd": 34.81,
-            "macd_signal": 38.07,
-            "macd_hist_rising": false,
-            "avg_50day": 579.87,
-            "avg_200day": 573.48,
-            "vs_qqq_3m_pct": 34.62,
-            "change_1m_pct": 19.31
+            "rsi_14": 63.87,
+            "macd": 0.59,
+            "macd_signal": 0.54,
+            "macd_hist_rising": true,
+            "avg_50day": 24.71,
+            "avg_200day": 24.68,
+            "vs_qqq_3m_pct": 35.21,
+            "change_1m_pct": 7.8
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 713.74,
-            "swing_low": 500.61,
+            "swing_high": 27.69,
+            "swing_low": 20.48,
             "retracements": {
-              "0.236": 663.44,
-              "0.382": 632.32,
-              "0.5": 607.17,
-              "0.618": 582.03,
-              "0.786": 546.22
+              "0.236": 25.99,
+              "0.382": 24.94,
+              "0.5": 24.09,
+              "0.618": 23.23,
+              "0.786": 22.02
             },
             "extensions": {
-              "1.272": 771.71,
-              "1.618": 845.45
+              "1.272": 29.65,
+              "1.618": 32.15
             }
           },
           "suggested_levels": {
-            "entry_low": 663.44,
-            "entry_high": 676.21,
-            "target": 713.74,
-            "stop": 626.0,
-            "reward_risk": 1.0
-          },
-          "company": "Idexx Laboratories",
-          "score": 72.5
-        },
-        {
-          "ticker": "GILD",
-          "price": 166.43,
-          "parts": {
-            "trend": 1.0,
-            "rsi": 1.0,
-            "macd": 0.0,
-            "fib_pullback": 0.5,
-            "relative_strength": 0.88
-          },
-          "indicators": {
-            "rsi_14": 54.46,
-            "macd": 3.23,
-            "macd_signal": 4.11,
-            "macd_hist_rising": false,
-            "avg_50day": 157.24,
-            "avg_200day": 141.23,
-            "vs_qqq_3m_pct": 27.82,
-            "change_1m_pct": 5.88
-          },
-          "fibonacci": {
-            "trend": "up",
-            "swing_high": 176.58,
-            "swing_low": 119.92,
-            "retracements": {
-              "0.236": 163.21,
-              "0.382": 154.94,
-              "0.5": 148.25,
-              "0.618": 141.57,
-              "0.786": 132.05
-            },
-            "extensions": {
-              "1.272": 191.99,
-              "1.618": 211.59
-            }
-          },
-          "suggested_levels": {
-            "entry_low": 163.21,
-            "entry_high": 166.43,
-            "target": 176.58,
-            "stop": 153.39,
-            "reward_risk": 1.03
-          },
-          "company": "Gilead Sciences",
-          "score": 70.0
-        },
-        {
-          "ticker": "REGN",
-          "price": 920.69,
-          "parts": {
-            "trend": 1.0,
-            "rsi": 1.0,
-            "macd": 0.0,
-            "fib_pullback": 0.5,
-            "relative_strength": 0.75
-          },
-          "indicators": {
-            "rsi_14": 57.52,
-            "macd": 33.58,
-            "macd_signal": 37.94,
-            "macd_hist_rising": false,
-            "avg_50day": 828.93,
-            "avg_200day": 749.67,
-            "vs_qqq_3m_pct": 25.01,
-            "change_1m_pct": 12.52
-          },
-          "fibonacci": {
-            "trend": "up",
-            "swing_high": 990.72,
-            "swing_low": 590.23,
-            "retracements": {
-              "0.236": 896.2,
-              "0.382": 837.73,
-              "0.5": 790.47,
-              "0.618": 743.22,
-              "0.786": 675.93
-            },
-            "extensions": {
-              "1.272": 1099.65,
-              "1.618": 1238.22
-            }
-          },
-          "suggested_levels": {
-            "entry_low": 896.2,
-            "entry_high": 920.69,
-            "target": 990.72,
-            "stop": 829.36,
-            "reward_risk": 1.04
-          },
-          "company": "Regeneron Pharmaceuticals",
-          "score": 67.5
-        },
-        {
-          "ticker": "GEHC",
-          "price": 80.64,
-          "parts": {
-            "trend": 1.0,
-            "rsi": 1.0,
-            "macd": 0.0,
-            "fib_pullback": 0.5,
-            "relative_strength": 0.62
-          },
-          "indicators": {
-            "rsi_14": 56.57,
-            "macd": 2.93,
-            "macd_signal": 3.45,
-            "macd_hist_rising": false,
-            "avg_50day": 72.17,
-            "avg_200day": 69.91,
-            "vs_qqq_3m_pct": 22.52,
-            "change_1m_pct": 12.97
-          },
-          "fibonacci": {
-            "trend": "up",
-            "swing_high": 87.56,
-            "swing_low": 59.9,
-            "retracements": {
-              "0.236": 81.03,
-              "0.382": 76.99,
-              "0.5": 73.73,
-              "0.618": 70.47,
-              "0.786": 65.82
-            },
-            "extensions": {
-              "1.272": 95.08,
-              "1.618": 104.65
-            }
-          },
-          "suggested_levels": {
-            "entry_low": 76.99,
-            "entry_high": 80.64,
-            "target": 87.56,
-            "stop": 72.99,
+            "entry_low": 25.99,
+            "entry_high": 27.36,
+            "target": 29.65,
+            "stop": 24.69,
             "reward_risk": 1.5
           },
-          "company": "GE HealthCare",
-          "score": 65.0
+          "company": "Comcast",
+          "score": 92.5
         },
         {
-          "ticker": "AMGN",
-          "price": 435.64,
+          "ticker": "CSCO",
+          "price": 133.23,
           "parts": {
             "trend": 1.0,
-            "rsi": 0.5,
-            "macd": 0.0,
+            "rsi": 0.0,
+            "macd": 0.6,
             "fib_pullback": 0.5,
-            "relative_strength": 0.38
+            "relative_strength": 0.5
           },
           "indicators": {
-            "rsi_14": 42.41,
-            "macd": 3.7,
-            "macd_signal": 8.55,
+            "rsi_14": 76.48,
+            "macd": 7.76,
+            "macd_signal": 6.07,
             "macd_hist_rising": false,
-            "avg_50day": 428.03,
-            "avg_200day": 378.85,
-            "vs_qqq_3m_pct": 12.49,
-            "change_1m_pct": -2.04
+            "avg_50day": 107.66,
+            "avg_200day": 106.19,
+            "vs_qqq_3m_pct": 33.74,
+            "change_1m_pct": 41.75
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 481.21,
-            "swing_low": 318.59,
+            "swing_high": 133.97,
+            "swing_low": 89.99,
             "retracements": {
-              "0.236": 442.83,
-              "0.382": 419.09,
-              "0.5": 399.9,
-              "0.618": 380.71,
-              "0.786": 353.39
+              "0.236": 123.59,
+              "0.382": 117.17,
+              "0.5": 111.98,
+              "0.618": 106.79,
+              "0.786": 99.4
             },
             "extensions": {
-              "1.272": 525.44,
-              "1.618": 581.71
+              "1.272": 145.93,
+              "1.618": 161.15
             }
           },
           "suggested_levels": {
-            "entry_low": 419.09,
-            "entry_high": 435.64,
-            "target": 481.21,
-            "stop": 395.9,
-            "reward_risk": 1.71
+            "entry_low": 123.59,
+            "entry_high": 133.23,
+            "target": 145.93,
+            "stop": 116.0,
+            "reward_risk": 1.41
           },
-          "company": "Amgen",
-          "score": 50.0
+          "company": "Cisco",
+          "score": 54.5
+        },
+        {
+          "ticker": "TMUS",
+          "price": 172.89,
+          "parts": {
+            "trend": 0.33,
+            "rsi": 1.0,
+            "macd": 1.0,
+            "fib_pullback": 0.0,
+            "relative_strength": 0.0
+          },
+          "indicators": {
+            "rsi_14": 62.96,
+            "macd": 1.06,
+            "macd_signal": 0.04,
+            "macd_hist_rising": true,
+            "avg_50day": 161.71,
+            "avg_200day": 177.35,
+            "vs_qqq_3m_pct": 13.64,
+            "change_1m_pct": 4.07
+          },
+          "fibonacci": {
+            "trend": "down",
+            "swing_high": 196.34,
+            "swing_low": 142.74,
+            "retracements": {
+              "0.236": 155.39,
+              "0.382": 163.22,
+              "0.5": 169.54,
+              "0.618": 175.86,
+              "0.786": 184.87
+            },
+            "extensions": {
+              "1.272": 128.17,
+              "1.618": 109.63
+            }
+          },
+          "suggested_levels": {
+            "entry_low": 169.54,
+            "entry_high": 172.89,
+            "target": 184.87,
+            "stop": 161.58,
+            "reward_risk": 1.42
+          },
+          "company": "T-Mobile US",
+          "score": 48.3
         }
       ]
     },
-    "Consumer Staples": {
-      "stocks_checked": 6,
+    "Health Care": {
+      "stocks_checked": 9,
       "top": [
         {
-          "ticker": "KHC",
-          "price": 25.39,
+          "ticker": "ISRG",
+          "price": 438.28,
           "parts": {
             "trend": 1.0,
             "rsi": 1.0,
             "macd": 1.0,
             "fib_pullback": 1.0,
-            "relative_strength": 0.4
+            "relative_strength": 0.38
           },
           "indicators": {
-            "rsi_14": 59.32,
-            "macd": 0.36,
-            "macd_signal": 0.32,
+            "rsi_14": 58.93,
+            "macd": 0.81,
+            "macd_signal": -2.99,
             "macd_hist_rising": true,
-            "avg_50day": 23.93,
-            "avg_200day": 23.5,
-            "vs_qqq_3m_pct": 14.26,
-            "change_1m_pct": 1.2
+            "avg_50day": 430.87,
+            "avg_200day": 418.98,
+            "vs_qqq_3m_pct": 16.56,
+            "change_1m_pct": 0.88
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 27.65,
-            "swing_low": 21.62,
+            "swing_high": 485.85,
+            "swing_low": 328.57,
             "retracements": {
-              "0.236": 26.22,
-              "0.382": 25.34,
-              "0.5": 24.63,
-              "0.618": 23.92,
-              "0.786": 22.91
+              "0.236": 448.73,
+              "0.382": 425.77,
+              "0.5": 407.21,
+              "0.618": 388.65,
+              "0.786": 362.23
             },
             "extensions": {
-              "1.272": 29.29,
-              "1.618": 31.38
+              "1.272": 528.63,
+              "1.618": 583.05
             }
           },
           "suggested_levels": {
-            "entry_low": 25.34,
-            "entry_high": 25.39,
-            "target": 26.22,
-            "stop": 24.39,
-            "reward_risk": 0.87
+            "entry_low": 425.77,
+            "entry_high": 438.28,
+            "target": 485.85,
+            "stop": 403.14,
+            "reward_risk": 1.86
           },
-          "company": "Kraft Heinz",
-          "score": 88.0
+          "company": "Intuitive Surgical",
+          "score": 87.5
         },
         {
-          "ticker": "MDLZ",
-          "price": 66.28,
+          "ticker": "DXCM",
+          "price": 81.62,
           "parts": {
             "trend": 1.0,
             "rsi": 1.0,
-            "macd": 0.0,
+            "macd": 1.0,
             "fib_pullback": 1.0,
-            "relative_strength": 0.6
+            "relative_strength": 0.12
           },
           "indicators": {
-            "rsi_14": 56.17,
-            "macd": 1.05,
-            "macd_signal": 1.23,
-            "macd_hist_rising": false,
-            "avg_50day": 62.88,
-            "avg_200day": 60.25,
-            "vs_qqq_3m_pct": 17.11,
-            "change_1m_pct": 1.67
+            "rsi_14": 54.63,
+            "macd": -0.25,
+            "macd_signal": -0.82,
+            "macd_hist_rising": true,
+            "avg_50day": 80.9,
+            "avg_200day": 76.34,
+            "vs_qqq_3m_pct": 2.62,
+            "change_1m_pct": -3.57
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 68.92,
-            "swing_low": 57.27,
+            "swing_high": 92.59,
+            "swing_low": 67.3,
             "retracements": {
-              "0.236": 66.17,
-              "0.382": 64.47,
-              "0.5": 63.1,
-              "0.618": 61.72,
-              "0.786": 59.77
+              "0.236": 86.62,
+              "0.382": 82.93,
+              "0.5": 79.94,
+              "0.618": 76.96,
+              "0.786": 72.71
             },
             "extensions": {
-              "1.272": 72.09,
-              "1.618": 76.12
+              "1.272": 99.47,
+              "1.618": 108.22
             }
           },
           "suggested_levels": {
-            "entry_low": 66.17,
-            "entry_high": 66.28,
-            "target": 68.92,
-            "stop": 63.83,
-            "reward_risk": 1.12
+            "entry_low": 79.94,
+            "entry_high": 81.62,
+            "target": 86.62,
+            "stop": 76.19,
+            "reward_risk": 1.27
           },
-          "company": "Mondelez International",
-          "score": 72.0
+          "company": "DexCom",
+          "score": 82.5
         },
         {
-          "ticker": "KDP",
-          "price": 34.84,
+          "ticker": "IDXX",
+          "price": 732.14,
           "parts": {
             "trend": 1.0,
-            "rsi": 0.5,
-            "macd": 0.0,
-            "fib_pullback": 1.0,
+            "rsi": 1.0,
+            "macd": 0.4,
+            "fib_pullback": 0.5,
             "relative_strength": 1.0
           },
           "indicators": {
-            "rsi_14": 48.66,
-            "macd": 0.36,
-            "macd_signal": 0.75,
-            "macd_hist_rising": false,
-            "avg_50day": 33.58,
-            "avg_200day": 30.32,
-            "vs_qqq_3m_pct": 21.71,
-            "change_1m_pct": -0.99
+            "rsi_14": 65.05,
+            "macd": 13.41,
+            "macd_signal": 14.71,
+            "macd_hist_rising": true,
+            "avg_50day": 669.11,
+            "avg_200day": 582.58,
+            "vs_qqq_3m_pct": 49.39,
+            "change_1m_pct": 2.82
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 38.29,
-            "swing_low": 28.45,
+            "swing_high": 734.13,
+            "swing_low": 500.61,
             "retracements": {
-              "0.236": 35.97,
-              "0.382": 34.53,
-              "0.5": 33.37,
-              "0.618": 32.21,
-              "0.786": 30.56
+              "0.236": 679.02,
+              "0.382": 644.93,
+              "0.5": 617.37,
+              "0.618": 589.81,
+              "0.786": 550.58
             },
             "extensions": {
-              "1.272": 40.97,
-              "1.618": 44.37
+              "1.272": 797.65,
+              "1.618": 878.45
             }
           },
           "suggested_levels": {
-            "entry_low": 34.53,
-            "entry_high": 34.84,
-            "target": 35.97,
-            "stop": 33.04,
-            "reward_risk": 0.78
+            "entry_low": 679.02,
+            "entry_high": 732.14,
+            "target": 797.65,
+            "stop": 638.48,
+            "reward_risk": 1.37
           },
-          "company": "Keurig Dr Pepper",
-          "score": 70.0
+          "company": "Idexx Laboratories",
+          "score": 80.5
         },
         {
-          "ticker": "CCEP",
-          "price": 115.53,
+          "ticker": "REGN",
+          "price": 1049.51,
           "parts": {
             "trend": 1.0,
             "rsi": 1.0,
-            "macd": 0.0,
+            "macd": 0.4,
             "fib_pullback": 0.5,
-            "relative_strength": 0.8
+            "relative_strength": 0.88
           },
           "indicators": {
-            "rsi_14": 57.58,
-            "macd": 2.39,
-            "macd_signal": 2.67,
-            "macd_hist_rising": false,
-            "avg_50day": 107.5,
-            "avg_200day": 100.84,
-            "vs_qqq_3m_pct": 20.13,
-            "change_1m_pct": 2.54
+            "rsi_14": 66.53,
+            "macd": 26.88,
+            "macd_signal": 30.69,
+            "macd_hist_rising": true,
+            "avg_50day": 944.22,
+            "avg_200day": 777.25,
+            "vs_qqq_3m_pct": 41.71,
+            "change_1m_pct": 6.32
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 118.76,
-            "swing_low": 88.02,
+            "swing_high": 1068.0,
+            "swing_low": 620.93,
             "retracements": {
-              "0.236": 111.51,
-              "0.382": 107.02,
-              "0.5": 103.39,
-              "0.618": 99.76,
-              "0.786": 94.6
+              "0.236": 962.49,
+              "0.382": 897.22,
+              "0.5": 844.47,
+              "0.618": 791.71,
+              "0.786": 716.6
             },
             "extensions": {
-              "1.272": 127.13,
-              "1.618": 137.76
+              "1.272": 1189.6,
+              "1.618": 1344.29
             }
           },
           "suggested_levels": {
-            "entry_low": 111.51,
-            "entry_high": 115.53,
-            "target": 127.13,
-            "stop": 105.95,
-            "reward_risk": 1.8
+            "entry_low": 962.49,
+            "entry_high": 1049.51,
+            "target": 1189.6,
+            "stop": 888.25,
+            "reward_risk": 1.56
           },
-          "company": "Coca-Cola Europacific Partners",
-          "score": 68.5
+          "company": "Regeneron Pharmaceuticals",
+          "score": 78.0
         },
         {
-          "ticker": "PEP",
-          "price": 140.54,
+          "ticker": "GEHC",
+          "price": 79.63,
           "parts": {
-            "trend": 0.33,
+            "trend": 1.0,
             "rsi": 1.0,
-            "macd": 0.0,
-            "fib_pullback": 1.0,
-            "relative_strength": 0.2
+            "macd": 0.4,
+            "fib_pullback": 0.5,
+            "relative_strength": 0.75
           },
           "indicators": {
-            "rsi_14": 53.24,
-            "macd": 2.24,
-            "macd_signal": 2.7,
-            "macd_hist_rising": false,
-            "avg_50day": 134.12,
-            "avg_200day": 143.33,
-            "vs_qqq_3m_pct": 11.95,
-            "change_1m_pct": 1.23
+            "rsi_14": 51.1,
+            "macd": -0.47,
+            "macd_signal": -0.25,
+            "macd_hist_rising": true,
+            "avg_50day": 79.07,
+            "avg_200day": 69.99,
+            "vs_qqq_3m_pct": 27.97,
+            "change_1m_pct": -3.5
           },
           "fibonacci": {
             "trend": "up",
-            "swing_high": 148.25,
-            "swing_low": 123.47,
+            "swing_high": 87.56,
+            "swing_low": 60.17,
             "retracements": {
-              "0.236": 142.4,
-              "0.382": 138.78,
-              "0.5": 135.86,
-              "0.618": 132.94,
-              "0.786": 128.77
+              "0.236": 81.1,
+              "0.382": 77.1,
+              "0.5": 73.86,
+              "0.618": 70.63,
+              "0.786": 66.03
             },
             "extensions": {
-              "1.272": 154.99,
-              "1.618": 163.56
+              "1.272": 95.01,
+              "1.618": 104.49
             }
           },
           "suggested_levels": {
-            "entry_low": 138.78,
-            "entry_high": 140.54,
-            "target": 148.25,
-            "stop": 134.5,
-            "reward_risk": 1.66
+            "entry_low": 77.1,
+            "entry_high": 79.63,
+            "target": 87.56,
+            "stop": 73.12,
+            "reward_risk": 1.76
           },
-          "company": "PepsiCo",
-          "score": 47.3
+          "company": "GE HealthCare",
+          "score": 75.5
         }
       ]
     }
   },
   "all_stocks": {
+    "CSCO": {
+      "sector": "Telecommunications",
+      "price": 133.23,
+      "score": 54.5,
+      "fibonacci": {
+        "trend": "up",
+        "swing_high": 133.97,
+        "swing_low": 89.99,
+        "retracements": {
+          "0.236": 123.59,
+          "0.382": 117.17,
+          "0.5": 111.98,
+          "0.618": 106.79,
+          "0.786": 99.4
+        },
+        "extensions": {
+          "1.272": 145.93,
+          "1.618": 161.15
+        }
+      },
+      "suggested_levels": {
+        "entry_low": 123.59,
+        "entry_high": 133.23,
+        "target": 145.93,
+        "stop": 116.0,
+        "reward_risk": 1.41
+      }
+    },
+    "CMCSA": {
+      "sector": "Telecommunications",
+      "price": 27.36,
+      "score": 92.5,
+      "fibonacci": {
+        "trend": "up",
+        "swing_high": 27.69,
+        "swing_low": 20.48,
+        "retracements": {
+          "0.236": 25.99,
+          "0.382": 24.94,
+          "0.5": 24.09,
+          "0.618": 23.23,
+          "0.786": 22.02
+        },
+        "extensions": {
+          "1.272": 29.65,
+          "1.618": 32.15
+        }
+      },
+      "suggested_levels": {
+        "entry_low": 25.99,
+        "entry_high": 27.36,
+        "target": 29.65,
+        "stop": 24.69,
+        "reward_risk": 1.5
+      }
+    },
+    "TMUS": {
+      "sector": "Telecommunications",
+      "price": 172.89,
+      "score": 48.3,
+      "fibonacci": {
+        "trend": "down",
+        "swing_high": 196.34,
+        "swing_low": 142.74,
+        "retracements": {
+          "0.236": 155.39,
+          "0.382": 163.22,
+          "0.5": 169.54,
+          "0.618": 175.86,
+          "0.786": 184.87
+        },
+        "extensions": {
+          "1.272": 128.17,
+          "1.618": 109.63
+        }
+      },
+      "suggested_levels": {
+        "entry_low": 169.54,
+        "entry_high": 172.89,
+        "target": 184.87,
+        "stop": 161.58,
+        "reward_risk": 1.42
+      }
+    },
     "ALNY": {
       "sector": "Health Care",
-      "price": 143.82,
-      "score": 12.0,
+      "price": 172.0,
+      "score": 22.0,
       "fibonacci": {
         "trend": "down",
         "swing_high": 380.0,
@@ -495,45 +487,45 @@
         }
       },
       "suggested_levels": {
-        "entry_low": 139.51,
-        "entry_high": 143.82,
+        "entry_low": 166.84,
+        "entry_high": 172.0,
         "target": 199.24,
-        "stop": 131.2,
-        "reward_risk": 5.51
+        "stop": 141.97,
+        "reward_risk": 1.09
       }
     },
     "AMGN": {
       "sector": "Health Care",
-      "price": 435.64,
-      "score": 50.0,
+      "price": 476.44,
+      "score": 73.0,
       "fibonacci": {
         "trend": "up",
-        "swing_high": 481.21,
-        "swing_low": 318.59,
+        "swing_high": 488.53,
+        "swing_low": 349.87,
         "retracements": {
-          "0.236": 442.83,
-          "0.382": 419.09,
-          "0.5": 399.9,
-          "0.618": 380.71,
-          "0.786": 353.39
+          "0.236": 455.81,
+          "0.382": 435.56,
+          "0.5": 419.2,
+          "0.618": 402.84,
+          "0.786": 379.55
         },
         "extensions": {
-          "1.272": 525.44,
-          "1.618": 581.71
+          "1.272": 526.24,
+          "1.618": 574.22
         }
       },
       "suggested_levels": {
-        "entry_low": 419.09,
-        "entry_high": 435.64,
-        "target": 481.21,
-        "stop": 395.9,
-        "reward_risk": 1.71
+        "entry_low": 455.81,
+        "entry_high": 476.44,
+        "target": 526.24,
+        "stop": 431.21,
+        "reward_risk": 1.72
       }
     },
     "DXCM": {
       "sector": "Health Care",
-      "price": 79.32,
-      "score": 44.2,
+      "price": 81.62,
+      "score": 82.5,
       "fibonacci": {
         "trend": "up",
         "swing_high": 92.59,
@@ -551,101 +543,101 @@
         }
       },
       "suggested_levels": {
-        "entry_low": 76.96,
-        "entry_high": 79.32,
-        "target": 82.93,
-        "stop": 71.98,
-        "reward_risk": 0.78
+        "entry_low": 79.94,
+        "entry_high": 81.62,
+        "target": 86.62,
+        "stop": 76.19,
+        "reward_risk": 1.27
       }
     },
     "GEHC": {
       "sector": "Health Care",
-      "price": 80.64,
-      "score": 65.0,
+      "price": 79.63,
+      "score": 75.5,
       "fibonacci": {
         "trend": "up",
         "swing_high": 87.56,
-        "swing_low": 59.9,
+        "swing_low": 60.17,
         "retracements": {
-          "0.236": 81.03,
-          "0.382": 76.99,
-          "0.5": 73.73,
-          "0.618": 70.47,
-          "0.786": 65.82
+          "0.236": 81.1,
+          "0.382": 77.1,
+          "0.5": 73.86,
+          "0.618": 70.63,
+          "0.786": 66.03
         },
         "extensions": {
-          "1.272": 95.08,
-          "1.618": 104.65
+          "1.272": 95.01,
+          "1.618": 104.49
         }
       },
       "suggested_levels": {
-        "entry_low": 76.99,
-        "entry_high": 80.64,
+        "entry_low": 77.1,
+        "entry_high": 79.63,
         "target": 87.56,
-        "stop": 72.99,
-        "reward_risk": 1.5
+        "stop": 73.12,
+        "reward_risk": 1.76
       }
     },
     "GILD": {
       "sector": "Health Care",
-      "price": 166.43,
-      "score": 70.0,
+      "price": 163.33,
+      "score": 52.2,
       "fibonacci": {
         "trend": "up",
-        "swing_high": 176.58,
-        "swing_low": 119.92,
+        "swing_high": 178.76,
+        "swing_low": 122.86,
         "retracements": {
-          "0.236": 163.21,
-          "0.382": 154.94,
-          "0.5": 148.25,
-          "0.618": 141.57,
-          "0.786": 132.05
+          "0.236": 165.57,
+          "0.382": 157.4,
+          "0.5": 150.81,
+          "0.618": 144.21,
+          "0.786": 134.82
         },
         "extensions": {
-          "1.272": 191.99,
-          "1.618": 211.59
+          "1.272": 193.96,
+          "1.618": 213.3
         }
       },
       "suggested_levels": {
-        "entry_low": 163.21,
-        "entry_high": 166.43,
-        "target": 176.58,
-        "stop": 153.39,
-        "reward_risk": 1.03
+        "entry_low": 157.4,
+        "entry_high": 163.33,
+        "target": 178.76,
+        "stop": 149.3,
+        "reward_risk": 1.66
       }
     },
     "IDXX": {
       "sector": "Health Care",
-      "price": 676.21,
-      "score": 72.5,
+      "price": 732.14,
+      "score": 80.5,
       "fibonacci": {
         "trend": "up",
-        "swing_high": 713.74,
+        "swing_high": 734.13,
         "swing_low": 500.61,
         "retracements": {
-          "0.236": 663.44,
-          "0.382": 632.32,
-          "0.5": 607.17,
-          "0.618": 582.03,
-          "0.786": 546.22
+          "0.236": 679.02,
+          "0.382": 644.93,
+          "0.5": 617.37,
+          "0.618": 589.81,
+          "0.786": 550.58
         },
         "extensions": {
-          "1.272": 771.71,
-          "1.618": 845.45
+          "1.272": 797.65,
+          "1.618": 878.45
         }
       },
       "suggested_levels": {
-        "entry_low": 663.44,
-        "entry_high": 676.21,
-        "target": 713.74,
-        "stop": 626.0,
-        "reward_risk": 1.0
+        "entry_low": 679.02,
+        "entry_high": 732.14,
+        "target": 797.65,
+        "stop": 638.48,
+        "reward_risk": 1.37
       }
     },
     "ISRG": {
       "sector": "Health Care",
-      "price": 399.05,
-      "score": 25.0,
+      "price": 438.28,
+      "score": 87.5,
       "fibonacci": {
         "trend": "up",
         "swing_high": 485.85,
@@ -663,235 +655,67 @@
         }
       },
       "suggested_levels": {
-        "entry_low": 388.65,
-        "entry_high": 399.05,
-        "target": 425.77,
-        "stop": 358.61,
-        "reward_risk": 0.91
+        "entry_low": 425.77,
+        "entry_high": 438.28,
+        "target": 485.85,
+        "stop": 403.14,
+        "reward_risk": 1.86
       }
     },
     "REGN": {
       "sector": "Health Care",
-      "price": 920.69,
-      "score": 67.5,
+      "price": 1049.51,
+      "score": 78.0,
       "fibonacci": {
         "trend": "up",
-        "swing_high": 990.72,
-        "swing_low": 590.23,
+        "swing_high": 1068.0,
+        "swing_low": 620.93,
         "retracements": {
-          "0.236": 896.2,
-          "0.382": 837.73,
-          "0.5": 790.47,
-          "0.618": 743.22,
-          "0.786": 675.93
+          "0.236": 962.49,
+          "0.382": 897.22,
+          "0.5": 844.47,
+          "0.618": 791.71,
+          "0.786": 716.6
         },
         "extensions": {
-          "1.272": 1099.65,
-          "1.618": 1238.22
+          "1.272": 1189.6,
+          "1.618": 1344.29
         }
       },
       "suggested_levels": {
-        "entry_low": 896.2,
-        "entry_high": 920.69,
-        "target": 990.72,
-        "stop": 829.36,
-        "reward_risk": 1.04
+        "entry_low": 962.49,
+        "entry_high": 1049.51,
+        "target": 1189.6,
+        "stop": 888.25,
+        "reward_risk": 1.56
       }
     },
     "VRTX": {
       "sector": "Health Care",
-      "price": 515.02,
-      "score": 46.7,
+      "price": 525.41,
+      "score": 54.7,
       "fibonacci": {
         "trend": "up",
-        "swing_high": 568.67,
-        "swing_low": 420.01,
+        "swing_high": 571.75,
+        "swing_low": 465.0,
         "retracements": {
-          "0.236": 533.59,
-          "0.382": 511.88,
-          "0.5": 494.34,
-          "0.618": 476.8,
-          "0.786": 451.82
+          "0.236": 546.56,
+          "0.382": 530.97,
+          "0.5": 518.38,
+          "0.618": 505.78,
+          "0.786": 487.84
         },
         "extensions": {
-          "1.272": 609.11,
-          "1.618": 660.54
+          "1.272": 600.79,
+          "1.618": 637.72
         }
       },
       "suggested_levels": {
-        "entry_low": 511.88,
-        "entry_high": 515.02,
-        "target": 533.59,
-        "stop": 489.4,
-        "reward_risk": 0.84
-      }
-    },
-    "CCEP": {
-      "sector": "Consumer Staples",
-      "price": 115.53,
-      "score": 68.5,
-      "fibonacci": {
-        "trend": "up",
-        "swing_high": 118.76,
-        "swing_low": 88.02,
-        "retracements": {
-          "0.236": 111.51,
-          "0.382": 107.02,
-          "0.5": 103.39,
-          "0.618": 99.76,
-          "0.786": 94.6
-        },
-        "extensions": {
-          "1.272": 127.13,
-          "1.618": 137.76
-        }
-      },
-      "suggested_levels": {
-        "entry_low": 111.51,
-        "entry_high": 115.53,
-        "target": 127.13,
-        "stop": 105.95,
-        "reward_risk": 1.8
-      }
-    },
-    "KDP": {
-      "sector": "Consumer Staples",
-      "price": 34.84,
-      "score": 70.0,
-      "fibonacci": {
-        "trend": "up",
-        "swing_high": 38.29,
-        "swing_low": 28.45,
-        "retracements": {
-          "0.236": 35.97,
-          "0.382": 34.53,
-          "0.5": 33.37,
-          "0.618": 32.21,
-          "0.786": 30.56
-        },
-        "extensions": {
-          "1.272": 40.97,
-          "1.618": 44.37
-        }
-      },
-      "suggested_levels": {
-        "entry_low": 34.53,
-        "entry_high": 34.84,
-        "target": 35.97,
-        "stop": 33.04,
-        "reward_risk": 0.78
-      }
-    },
-    "KHC": {
-      "sector": "Consumer Staples",
-      "price": 25.39,
-      "score": 88.0,
-      "fibonacci": {
-        "trend": "up",
-        "swing_high": 27.65,
-        "swing_low": 21.62,
-        "retracements": {
-          "0.236": 26.22,
-          "0.382": 25.34,
-          "0.5": 24.63,
-          "0.618": 23.92,
-          "0.786": 22.91
-        },
-        "extensions": {
-          "1.272": 29.29,
-          "1.618": 31.38
-        }
-      },
-      "suggested_levels": {
-        "entry_low": 25.34,
-        "entry_high": 25.39,
-        "target": 26.22,
-        "stop": 24.39,
-        "reward_risk": 0.87
-      }
-    },
-    "MDLZ": {
-      "sector": "Consumer Staples",
-      "price": 66.28,
-      "score": 72.0,
-      "fibonacci": {
-        "trend": "up",
-        "swing_high": 68.92,
-        "swing_low": 57.27,
-        "retracements": {
-          "0.236": 66.17,
-          "0.382": 64.47,
-          "0.5": 63.1,
-          "0.618": 61.72,
-          "0.786": 59.77
-        },
-        "extensions": {
-          "1.272": 72.09,
-          "1.618": 76.12
-        }
-      },
-      "suggested_levels": {
-        "entry_low": 66.17,
-        "entry_high": 66.28,
-        "target": 68.92,
-        "stop": 63.83,
-        "reward_risk": 1.12
-      }
-    },
-    "MNST": {
-      "sector": "Consumer Staples",
-      "price": 43.69,
-      "score": 16.7,
-      "fibonacci": {
-        "trend": "down",
-        "swing_high": 50.17,
-        "swing_low": 41.05,
-        "retracements": {
-          "0.236": 43.2,
-          "0.382": 44.53,
-          "0.5": 45.61,
-          "0.618": 46.69,
-          "0.786": 48.22
-        },
-        "extensions": {
-          "1.272": 38.57,
-          "1.618": 35.41
-        }
-      },
-      "suggested_levels": {
-        "entry_low": 43.2,
-        "entry_high": 43.69,
-        "target": 45.61,
-        "stop": 40.64,
-        "reward_risk": 0.77
-      }
-    },
-    "PEP": {
-      "sector": "Consumer Staples",
-      "price": 140.54,
-      "score": 47.3,
-      "fibonacci": {
-        "trend": "up",
-        "swing_high": 148.25,
-        "swing_low": 123.47,
-        "retracements": {
-          "0.236": 142.4,
-          "0.382": 138.78,
-          "0.5": 135.86,
-          "0.618": 132.94,
-          "0.786": 128.77
-        },
-        "extensions": {
-          "1.272": 154.99,
-          "1.618": 163.56
-        }
-      },
-      "suggested_levels": {
-        "entry_low": 138.78,
-        "entry_high": 140.54,
-        "target": 148.25,
-        "stop": 134.5,
-        "reward_risk": 1.66
+        "entry_low": 518.38,
+        "entry_high": 525.41,
+        "target": 546.56,
+        "stop": 500.72,
+        "reward_risk": 1.16
       }
     }
   }
