@@ -111,7 +111,9 @@ def test_alert_windows():
     assert price_alert.which_session(at(12, 30), cfg) is None
     assert price_alert.which_session(at(15, 30), cfg) == "close"
     assert price_alert.which_session(at(17, 25), cfg) == "close"
-    assert price_alert.which_session(at(17, 45), cfg) is None
+    assert price_alert.which_session(at(17, 45), cfg) == "close"  # late GitHub runs still count
+    assert price_alert.which_session(at(23, 59), cfg) == "close"
+    assert price_alert.which_session(at(0, 5), cfg) is None  # past midnight is a new day
 
 
 def test_schedule_tries_land_inside_windows():

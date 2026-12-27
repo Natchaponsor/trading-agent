@@ -45,7 +45,7 @@ In the folder, run `claude`, then:
 2. `/weekly-run`  Claude runs the whole chain and shows you the picks.
 3. Say yes to push, so the daily alerts watch the new picks.
 
-On trading days the open check runs between 9:35 AM and 12:00 PM New York time, and the close check between 3:00 and 5:30 PM (GitHub can start runs late, so each gets 3 tries). After you trade, add a row to `data/my_trades.csv` so the feedback agent can compare your real results with the picks.
+On trading days the open check runs between 9:35 AM and 12:00 PM New York time, and the close check between 3:00 and 11:59 PM (GitHub can start runs late, so each gets 3 tries). After you trade, add a row to `data/my_trades.csv` so the feedback agent can compare your real results with the picks.
 
 ## Honest limits
 
