@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from common import NY, load_sector_map, load_strategy  # noqa: E402
+from common import NY, load_sector_map, load_strategy, parse_universe  # noqa: E402
 from indicators import fib_levels, macd, pct_return, rsi, suggest_levels  # noqa: E402
 import price_alert  # noqa: E402
 import performance  # noqa: E402
@@ -194,3 +194,14 @@ def test_holding_only_gets_stop_and_target(tmp_path, monkeypatch):
     assert price_alert.evaluate_pick(own, 79, {"stop"}) == []
     assert price_alert.evaluate_pick(own, 200, set())[0][0] == "target"
     assert price_alert.summary_line(own, 140) == "OWN: 140.00 (holding, target 200, stop 80)"
+
+
+def test_parse_universe_reads_the_wikipedia_table():
+    rows = "".join(f"<tr><td>T{i}</td><td>Co {i}</td><td>US{i}</td><td>Technology</td><td>Software</td></tr>" for i in range(99))
+    head = "<tr><th>Ticker</th><th>Company</th><th>ISIN</th><th>ICB Industry[2]</th><th>ICB Subsector[2]</th></tr>"
+    row = "<tr><td>BRK.B</td><td>Dot Co</td><td>US1</td><td>Health Care</td><td>Biotechnology</td></tr>"
+    df = parse_universe(f"<table>{head}{rows}{row}</table>")
+    assert len(df) == 100 and list(df.columns) == ["ticker", "company", "sector"]
+    assert df.iloc[-1].tolist() == ["BRK-B", "Dot Co", "Health Care"]
+    with pytest.raises(ValueError):
+        parse_universe("<table><tr><th>Year</th></tr><tr><td>2026</td></tr></table>")

@@ -66,13 +66,34 @@ def r2(x):
 
 # ---------- Nasdaq-100 stock list ----------
 UNIVERSE_CACHE = CONFIG / "universe_nasdaq100.csv"
-WIKI_URL = "https://en.wikipedia.org/wiki/Nasdaq-100"
+WIKI_URL = "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies"
+
+
+def parse_universe(html: str) -> pd.DataFrame:
+    """Find the company table on the page and return ticker, company, sector."""
+    for t in pd.read_html(io.StringIO(html)):
+        cols = {str(c).strip().lower(): c for c in t.columns}
+        tick = cols.get("ticker") or cols.get("symbol")
+        comp = cols.get("company") or cols.get("security")
+        sector = next(
+            (cols[c] for c in cols if ("sector" in c or "industry" in c) and "sub" not in c),
+            None,
+        )
+        if tick is not None and sector is not None and len(t) >= 80:
+            return pd.DataFrame(
+                {
+                    "ticker": t[tick].astype(str).str.strip().str.replace(".", "-", regex=False),
+                    "company": t[comp] if comp is not None else "",
+                    "sector": t[sector].astype(str).str.strip(),
+                }
+            )
+    raise ValueError(f"Nasdaq-100 table not found at {WIKI_URL}")
 
 
 def load_universe(refresh: bool = False) -> pd.DataFrame:
     """Return a table with columns: ticker, company, sector.
 
-    Pulled from the Nasdaq-100 table on Wikipedia and saved for 30 days.
+    Pulled from Wikipedia's list of Nasdaq-100 companies and saved for 30 days.
     Sector names there use the ICB system (Technology, Health Care, ...).
     """
     if UNIVERSE_CACHE.exists() and not refresh:
@@ -87,26 +108,10 @@ def load_universe(refresh: bool = False) -> pd.DataFrame:
             headers={"User-Agent": "Mozilla/5.0 (personal trading-agent project)"},
             timeout=30,
         ).text
-        for t in pd.read_html(io.StringIO(html)):
-            cols = {str(c).strip().lower(): c for c in t.columns}
-            tick = cols.get("ticker") or cols.get("symbol")
-            comp = cols.get("company") or cols.get("security")
-            sector = next(
-                (cols[c] for c in cols if ("sector" in c or "industry" in c) and "sub" not in c),
-                None,
-            )
-            if tick is not None and sector is not None and len(t) >= 80:
-                df = pd.DataFrame(
-                    {
-                        "ticker": t[tick].astype(str).str.strip().str.replace(".", "-", regex=False),
-                        "company": t[comp] if comp is not None else "",
-                        "sector": t[sector].astype(str).str.strip(),
-                    }
-                )
-                UNIVERSE_CACHE.parent.mkdir(parents=True, exist_ok=True)
-                df.to_csv(UNIVERSE_CACHE, index=False)
-                return df
-        raise ValueError("Nasdaq-100 table not found on the Wikipedia page")
+        df = parse_universe(html)
+        UNIVERSE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(UNIVERSE_CACHE, index=False)
+        return df
     except Exception as e:  # network or page-format problem
         if UNIVERSE_CACHE.exists():
             print(f"Warning: could not refresh stock list ({e}). Using saved list.")
