@@ -6,18 +6,8 @@
     "2026-10-12:VRTX": [
       "buy_zone"
     ],
-    "watch:AVGO": [
-      "target"
-    ],
     "watch:NVDA": [
       "stop"
-    ],
-    "watch:GOOGL": [
-      "buy_zone"
-    ],
-    "watch:AMZN": [
-      "buy_zone",
-      "target"
     ]
   },
   "last_run": {
