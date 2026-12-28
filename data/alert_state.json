@@ -5,10 +5,22 @@
     ],
     "2026-10-12:VRTX": [
       "buy_zone"
+    ],
+    "watch:AMZN": [
+      "buy_zone"
+    ],
+    "watch:AAPL": [
+      "buy_zone"
+    ],
+    "watch:CRDO": [
+      "buy_zone"
+    ],
+    "watch:SPCX": [
+      "buy_zone"
     ]
   },
   "last_run": {
-    "close": "2026-12-24",
+    "close": "2026-12-28",
     "open": "2026-12-15"
   }
 }
