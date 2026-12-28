@@ -205,3 +205,27 @@ def test_parse_universe_reads_the_wikipedia_table():
     assert df.iloc[-1].tolist() == ["BRK-B", "Dot Co", "Health Care"]
     with pytest.raises(ValueError):
         parse_universe("<table><tr><th>Year</th></tr><tr><td>2026</td></tr></table>")
+
+
+def test_wide_stop_needs_my_ok_and_still_checks_order(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(price_alert, "DATA", tmp_path)
+    wide = {"ticker": "WIDE", "entry_low": 95, "entry_high": 100, "target": 140, "stop": 78, "reason": "x"}
+    (tmp_path / "watchlist.json").write_text(json.dumps({"stocks": [
+        wide,
+        {**wide, "ticker": "OKD", "wide_stop_ok": True},
+        {**wide, "ticker": "FLIP", "stop": 99, "wide_stop_ok": True},
+    ]}))
+    assert [k for k, _ in price_alert.watchlist_items("2026-12-28", 10)] == ["watch:OKD"]
+
+
+def test_holding_can_have_an_add_zone():
+    own = {"ticker": "OWN", "holding": True, "stop": 80, "target": 120}
+    zone = {**own, "entry_low": 90, "entry_high": 95}
+    assert price_alert.check_holding(own) == [] and price_alert.check_holding(zone) == []
+    assert price_alert.check_holding({**zone, "entry_low": 75})  # below the stop
+    assert price_alert.check_holding({**own, "entry_low": 90})  # half a zone
+    assert price_alert.evaluate_pick(own, 92, set()) == []
+    assert price_alert.evaluate_pick(zone, 92, set())[0][0] == "buy_zone"
+    assert price_alert.evaluate_pick(zone, 100, set()) == []
+    assert price_alert.summary_line(zone, 100) == "OWN: 100.00 (holding, add 90-95, target 120, stop 80)"

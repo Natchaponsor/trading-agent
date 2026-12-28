@@ -64,6 +64,76 @@
       "target": 360.83,
       "stop": 326.43,
       "reason": "Levels from indicators.suggest_levels on the 2026-12-24 close. Uptrend. Reward to risk 1.0, below the 2.0 minimum for weekly picks. Ends before the next listed earnings date, 2027-01-29."
+    },
+    {
+      "ticker": "CRDO",
+      "company": "Credo Technology",
+      "added": "2026-12-28",
+      "until": "2027-01-29",
+      "wide_stop_ok": true,
+      "entry_low": 91.33,
+      "entry_high": 94.15,
+      "target": 131.36,
+      "stop": 82.68,
+      "reason": "Levels from indicators.suggest_levels on the 2026-12-24 close. Downtrend. Reward to risk 3.84. Stop is 12.18% below the top of the buy zone, wider than the 10% rule; added at my request."
+    },
+    {
+      "ticker": "IREN",
+      "company": "IREN",
+      "added": "2026-12-28",
+      "until": "2027-01-29",
+      "wide_stop_ok": true,
+      "entry_low": 13.33,
+      "entry_high": 13.74,
+      "target": 20.11,
+      "stop": 10.96,
+      "reason": "Levels from indicators.suggest_levels on the 2026-12-24 close. Downtrend. Reward to risk 2.55. Stop is 20.23% below the top of the buy zone, wider than the 10% rule; added at my request."
+    },
+    {
+      "ticker": "SPCX",
+      "company": "SpaceX",
+      "added": "2026-12-28",
+      "until": "2027-01-29",
+      "wide_stop_ok": true,
+      "entry_low": 149.07,
+      "entry_high": 155.15,
+      "target": 176.42,
+      "stop": 139.22,
+      "reason": "Levels from indicators.suggest_levels on the 2026-12-24 close. Only 136 days of price history. Reward to risk 1.89. Stop is 10.27% below the top of the buy zone, wider than the 10% rule; added at my request."
+    },
+    {
+      "ticker": "ASTS",
+      "company": "AST SpaceMobile",
+      "added": "2026-12-28",
+      "until": "2027-01-29",
+      "wide_stop_ok": true,
+      "entry_low": 27.0,
+      "entry_high": 27.83,
+      "target": 38.28,
+      "stop": 21.52,
+      "reason": "Levels from indicators.suggest_levels on the 2026-12-24 close. Downtrend. Reward to risk 1.85. Stop is 22.67% below the top of the buy zone, wider than the 10% rule; added at my request."
+    },
+    {
+      "ticker": "MRVL",
+      "company": "Marvell Technology",
+      "added": "2026-12-28",
+      "holding": true,
+      "entry_low": 140.38,
+      "entry_high": 147.36,
+      "target": 171.78,
+      "stop": 129.15,
+      "reason": "Shares I already own. Set 2026-12-28 from indicators.fib_levels on the 2026-11-25 to 2026-12-24 rebound: add zone is the 0.618 to 0.5 pullback, stop is the 0.786 level minus 1%. Alert target is sell step 1 (50-day average). Step 2 is 187.86, step 3 is 196.78 to 209.5. No end date, so the stop alert does not expire."
+    },
+    {
+      "ticker": "DELL",
+      "company": "Dell Technologies",
+      "added": "2026-12-28",
+      "holding": true,
+      "entry_low": 311.79,
+      "entry_high": 326.25,
+      "target": 387.49,
+      "stop": 288.3,
+      "reason": "Shares I already own. Set 2026-12-28 from indicators.fib_levels on the 2026-11-25 to 2026-12-24 rebound: add zone is the 0.618 to 0.5 pullback, stop is the 0.786 level minus 1%. Alert target is sell step 1 (2026-12-03 high). Step 2 is 429.84, step 3 is 468.75 to 474.65. No end date, so the stop alert does not expire."
     }
   ]
 }

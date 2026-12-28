@@ -4,7 +4,7 @@ Checks this week's picks, plus any stocks in data/watchlist.json, against the li
   - the price is inside the buy zone            -> "BUY ZONE"
   - the price reached the sell target           -> "SELL: target hit"
   - the price fell to the stop loss             -> "SELL: stop hit"
-Watchlist stocks marked "holding": true (shares I already own) only get the target and stop alerts.
+Watchlist stocks marked "holding": true (shares I already own) get the target and stop alerts, plus a buy zone alert if an add zone is set.
 Each event is sent once per pick. Near the close it also sends a short summary.
 
 Run:  python scripts/price_alert.py            (only acts inside the open/close windows)
@@ -33,22 +33,33 @@ def evaluate_pick(p: dict, price: float, already: set) -> list[tuple[str, str, b
         events.append(("stop", f"SELL {t}: hit stop loss. Price {price:.2f} <= stop {p['stop']}. If you hold it, consider selling to limit the loss.", True))
     elif price >= p["target"] and "target" not in already:
         events.append(("target", f"SELL {t}: hit target. Price {price:.2f} >= target {p['target']}. If you hold it, consider taking profit.", True))
-    elif not p.get("holding") and p["entry_low"] <= price <= p["entry_high"] and "buy_zone" not in already:
+    elif p.get("entry_low") is not None and p["entry_low"] <= price <= p["entry_high"] and "buy_zone" not in already:
         events.append(("buy_zone", f"BUY ZONE {t}: price {price:.2f} is inside {p['entry_low']}-{p['entry_high']}. Target {p['target']}, stop {p['stop']}.", True))
     return events
 
 
 def check_holding(w: dict) -> list[str]:
-    """Shares I already own need only a stop below a target. The buying rules do not apply."""
+    """Shares I already own need only a stop below a target. A zone to add more is optional."""
     try:
         stop, target = float(w["stop"]), float(w["target"])
     except (KeyError, TypeError, ValueError):
         return ["a holding needs a number for both stop and target"]
-    return [] if 0 < stop < target else [f"levels out of order: need stop {stop} < target {target}"]
+    if not 0 < stop < target:
+        return [f"levels out of order: need stop {stop} < target {target}"]
+    lo, hi = w.get("entry_low"), w.get("entry_high")
+    if lo is None and hi is None:
+        return []
+    try:
+        ok = stop < float(lo) <= float(hi) < target
+    except (TypeError, ValueError):
+        return ["an add zone needs a number for both entry_low and entry_high"]
+    return [] if ok else [f"add zone {lo}-{hi} must sit between stop {stop} and target {target}"]
 
 
 def summary_line(p: dict, price: float) -> str:
-    zone = "holding" if p.get("holding") else f"buy {p['entry_low']}-{p['entry_high']}"
+    zone = "holding" if p.get("holding") else ""
+    if p.get("entry_low") is not None:
+        zone += f"{', add' if zone else 'buy'} {p['entry_low']}-{p['entry_high']}"
     return f"{p['ticker']}: {price:.2f} ({zone}, target {p['target']}, stop {p['stop']})"
 
 
@@ -61,7 +72,8 @@ def watchlist_items(today: str, max_stop_pct: float) -> list[tuple[str, dict]]:
         if w.get("holding"):
             errs = check_holding(w)
         else:
-            errs = check_pick({"sector": "watch", "source": "technical", **w}, None, max_stop_pct)
+            limit = 100 if w.get("wide_stop_ok") else max_stop_pct  # I accepted a wider stop for this stock
+            errs = check_pick({"sector": "watch", "source": "technical", **w}, None, limit)
         if errs:
             print(f"Watchlist {w.get('ticker')} skipped: {'; '.join(errs)}")
             continue
