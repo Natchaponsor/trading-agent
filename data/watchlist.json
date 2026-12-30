@@ -69,13 +69,10 @@
       "ticker": "CRDO",
       "company": "Credo Technology",
       "added": "2026-12-28",
-      "until": "2027-01-29",
-      "wide_stop_ok": true,
-      "entry_low": 91.33,
-      "entry_high": 94.15,
+      "holding": true,
       "target": 131.36,
       "stop": 82.68,
-      "reason": "Levels from indicators.suggest_levels on the 2026-12-24 close. Downtrend. Reward to risk 3.84. Stop is 12.18% below the top of the buy zone, wider than the 10% rule; added at my request."
+      "reason": "Shares I already own. Marked as a holding 2026-12-30. Levels from indicators.suggest_levels on the 2026-12-24 close. No add zone: downtrend, so no buying more for now. No end date, so the stop alert does not expire."
     },
     {
       "ticker": "IREN",
